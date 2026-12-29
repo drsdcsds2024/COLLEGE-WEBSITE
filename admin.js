@@ -17,7 +17,7 @@ async function loadCommittees() {
   const {data,error}=await supabaseClient.from('committees').select('*').order('committee_name').order('display_order');
   if(error) { message('managerMessage',error.message); return; }
   const tbody=$('committeeRows'); tbody.innerHTML='';
-  if(!data || !data.length) { tbody.innerHTML='<tr><td colspan="6">No committee members added yet.</td></tr>'; return; }
+  if(!data || !data.length) { tbody.innerHTML='<tr><td colspan="7">No committee members added yet.</td></tr>'; return; }
   data.forEach(row=>{
     const tr=document.createElement('tr');
     [row.committee_name,row.member_name,row.designation||'',row.role||'',row.academic_year||'',row.is_active?'Active':'Hidden'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
