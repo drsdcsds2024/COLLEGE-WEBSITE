@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+</head>
+<style>
+    /* Base styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        padding: 10px;
+    }
+
+    /* Header */
+    .college-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        flex-wrap: wrap;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .college-header .logo {
+        width: 150px;
+        height: auto;
+    }
+
+    .college-header h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #070707, #085cc2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .college-header p {
+        font-size: 1.2rem;
+        color: #475569;
+    }
+
+    /* Navbar */
+    nav {
+        background-color: #1e3a8a;
+        padding: 12px 20px;
+        position: relative;
+    }
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: white;
+    }
+
+    .navbar .logo {
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-links li {
+        position: relative;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        padding: 8px 12px;
+        transition: background 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        background-color: #3b82f6;
+        border-radius: 4px;
+    }
+
+    /* Dropdown */
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        border-radius: 4px;
+    }
+
+    .dropdown-content a {
+        color: #1e3a8a;
+        padding: 10px 15px;
+        display: block;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #f3f4f6;
+    }
+
+    .nav-links li:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Hamburger */
+    .hamburger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: white;
+    }
+
+    /* Responsive Navbar */
+    @media (max-width: 768px) {
+        .nav-links {
+            flex-direction: column;
+            background: #1e3a8a;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            display: none;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: block;
+        }
+    }
+
+    .contact-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    .contact-container {
+        max-width: 1000px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 100%;
+    }
+
+    .contact-container h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #1e40af;
+    }
+
+    .contact-container p {
+        margin-bottom: 20px;
+        color: #475569;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    button {
+        background-color: #1e3a8a;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        font-size: 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #3b82f6;
+    }
+
+    #formStatus {
+        margin-top: 15px;
+        font-weight: 500;
+        color: green;
+    }
+
+    #formStatus {
+        margin-top: 15px;
+        font-weight: 500;
+    }
+
+    .map-container {
+        margin-top: 30px;
+    }
+
+    .map-container h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #1e40af;
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+        border: 0;
+        border-radius: 8px;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .contact-container {
+            padding: 20px;
+        }
+
+        .contact-container h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+    <body>
+        <header class="college-header">
+            <img src="WhatsApp Image 2025-05-20 at 10.02.38 AM (1).jpeg" alt="College Logo" class="logo" />
+            <h1>DR SUBHASHRAO DHAKNE COLLEGE OF <br> COMPUTER SCIENCE & DATA SCIENCE</h1><br>
+            <p>Transform Ideas into Innovation with Our Industry Focused</p>
+        </header>
+        <!-- Mobile Menu Button -->
+        <!-- <div class="container">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+        </div> -->
+
+        <!-- Desktop Navigation -->
+        <nav>
+            <div class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li>
+                        <a href="#">Courses ▾</a>
+                        <div class="dropdown-content">
+                            <a href="cs.html">B.Sc Computer Science</a>
+                            <a href="#">B.Sc Data Science</a>
+                            <a href="#">M.Sc IT</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Facilities</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- <nav class="mobile-nav">
+              <ul>
+                <li><a href="index.html" id="mobile-home">Home</a></li>
+                <li><a href="about.html" id="mobile-about">About Us</a></li>
+                <li><a href="course.html" id="mobile-program">Program</a></li>
+                <li>
+                  <a href="#" id="mobile-academic">Academic</a>
+                  <button class="submenu-toggle">+</button>
+                  <div class="mobile-dropdown">
+                    <a href="cs.html" id="mobile-syllabus">Syllabus</a>
+                    <a href="course.html" id="mobile-courses">Course</a>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" id="mobile-students">Students Corner</a>
+                  <button class="submenu-toggle">+</button>
+                  <div class="mobile-dropdown">
+                    <a href="student.html" id="mobile-council">Students Council</a>
+                    <a href="./assets/pages/gallery.html" id="mobile-gallery">Gallery</a>
+                  </div>
+                </li>
+                <li>
+                  <a href="#" id="mobile-iqac">IQAC</a>
+                  <button class="submenu-toggle">+</button>
+                  <div class="mobile-dropdown">
+                    <a href="iqac.html" id="mobile-committee">IQAC Committee</a>
+                    <a href="curriculam.html" id="mobile-curriculum">Curriculam Committee</a>
+                    <a href="anti-ragging.html" id="mobile-anti">Anti-Ragging Committee</a>
+                  </div>
+                </li>
+                <li><a href="facility.html" id="mobile-facility">College Facilities</a></li>
+                <li><a href="contact.html" id="mobile-contact">Contact</a></li>
+              </ul>
+            </nav> -->
+        </div>
+
+        <section class="contact-section">
+            <div class="contact-container">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you! Please fill out the form below.</p>
+
+                <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact" />
+                    <p hidden><label>Do not fill this out: <input name="bot-field" /></label></p>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" autocomplete="email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                    <p id="formStatus" aria-live="polite">Your message will be submitted securely through this website after it is published on Netlify.</p>
+                </form>
+
+                <div class="map-container">
+                    <h3>Our Location</h3>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3753.5582763189987!2d75.90948757597742!3d19.81631752831341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bda59730f72a4c1%3A0x2c6fa7283c286b7b!2sDr.%20Subhashrao%20Dhakne%20Educational%20Campus!5e0!3m2!1sen!2sin!4v1748512357419!5m2!1sen!2sin"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+
+    <script defer src="script.js"></script>
+    </body>
+</html>
