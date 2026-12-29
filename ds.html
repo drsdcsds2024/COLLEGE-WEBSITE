@@ -1,31 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="B.Sc. Data Science semester-wise subject list">
-<title>B.Sc. Data Science | Dr. Subhashrao Dhakne College</title>
-<style>
-*{box-sizing:border-box} body{margin:0;padding:24px;font-family:Arial,Helvetica,sans-serif;background:#f3f7fc;color:#243247;line-height:1.55}
-main{max-width:1000px;margin:0 auto} header{text-align:center;background:#073b70;color:white;padding:28px 18px;border-radius:12px;margin-bottom:24px}
-header h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)} header p{margin:0;color:#e5efff}
-.semester{background:white;margin:20px 0;padding:20px;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
-h2{margin:0 0 14px;color:#073b70;border-bottom:2px solid #e4edf7;padding-bottom:8px}
-.table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;min-width:360px} th,td{padding:12px 14px;border:1px solid #d7e0eb;text-align:left} th{background:#0b4b86;color:white} tbody tr:nth-child(even){background:#f5f8fc} td:first-child{width:90px;text-align:center}
-.note{background:#fff7df;border-left:4px solid #d89a16;padding:12px 15px;border-radius:6px}
-footer{text-align:center;color:#63738a;font-size:13px;margin:28px 0 8px}
-@media(max-width:600px){body{padding:12px}.semester{padding:14px}th,td{padding:10px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="course.css" />
+  <script defer src="script.js"></script>
+
+<link rel="stylesheet" href="admin-link.css">
+<script defer src="admin-link.js"></script>
 </head>
-<body><main>
-<header><h1>B.Sc. Data Science Syllabus</h1><p>Semester-wise paper list</p></header>
-<p class="note">Sem-II subject details were not included in the supplied list. Paper codes and detailed unit-wise syllabus were not supplied.</p>
-<section class="semester">
-<h2>Sem-I</h2>
-<div class="table-wrap"><table><thead><tr><th>Sr. No.</th><th>Paper Name</th></tr></thead><tbody><tr><td>1</td><td>Communication Skills in English</td></tr><tr><td>2</td><td>Fundamentals of Excel</td></tr><tr><td>3</td><td>C Programming</td></tr><tr><td>4</td><td>Operating System</td></tr><tr><td>5</td><td>Hydrabad Freedom Struggle (Marathwada Region)</td></tr><tr><td>6</td><td>Sociology (Social Media and Society)</td></tr></tbody></table></div>
-</section><section class="semester">
-<h2>Sem-III</h2>
-<div class="table-wrap"><table><thead><tr><th>Sr. No.</th><th>Paper Name</th></tr></thead><tbody><tr><td>1</td><td>Foundation of Data Science with Python</td></tr><tr><td>2</td><td>IoT and ist applications</td></tr><tr><td>3</td><td>Data Science (Data Repository)</td></tr><tr><td>4</td><td>Data Science (Distributed Database Management System)</td></tr><tr><td>5</td><td>Soft Skills in English</td></tr><tr><td>6</td><td>Sociology (Sociology of Artificial Intelligence)</td></tr><tr><td>7</td><td>Environmental Studies</td></tr></tbody></table></div>
-</section>
-<footer>Dr. Subhashrao Dhakne College of Computer Science and Data Science, Rohanwadi, Jalna</footer>
-</main></body></html>
+
+<body>
+
+</body>
+
+</html>
+<div class="syllabus-container">
+  <h1>Academic Syllabus for Data Science</h1>
+
+  <table id="syllabusTable">
+    <thead>
+      <tr>
+        <th>Sr No</th>
+        <th>Subject Name</th>
+        <th>Paper Code</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <h1>Ist Semester</h1>
+        <td>1.</td>
+        <td>Digital Electronics and 8086 Microprocessor</td>
+        <td>DS111-T</td>
+      </tr>
+      <tr>
+        <td>2.</td>
+        <td>Operating System I</td>
+        <td>DS112-T</td>
+      </tr>
+      <tr>
+        <td>3.</td>
+        <td>Lab Course I<br>(based on DS111-T and DS112-T)</td>
+        <td>DS121-T</td>
+      </tr>
+    </tbody>
+  </table><br><br>
+  <!--Table no 2-->
+  <table id="syllabusTable">
+    <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Subject Name</th>
+          <th>Paper Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <h1>IInd Semester</h1>
+          <td>1.</td>
+          <td>Digital Electronics and 8086 Microprocessor</td>
+          <td>DS111-T</td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Operating System I</td>
+          <td>DS112-T</td>
+        </tr>
+        <tr>
+          <td>3.</td>
+          <td>Lab Course I<br>(based on DS111-T and DS112-T)</td>
+          <td>DS121-T</td>
+        </tr>
+      </tbody>
+    </tbody>
+  </table><br><br>
+</div>
+<script>
+  // Toggle mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const offcanvasMenu = document.getElementById('offcanvasMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  const overlay = document.getElementById('overlay');
+
+  menuToggle.addEventListener('click', function () {
+    offcanvasMenu.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeMenu.addEventListener('click', function () {
+    offcanvasMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  overlay.addEventListener('click', function () {
+    offcanvasMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  // Mobile Submenu Toggles
+  const submenuToggles = document.querySelectorAll('.submenu-toggle');
+
+  submenuToggles.forEach(toggle => {
+    toggle.addEventListener('click', function (e) {
+      const parent = this.parentNode;
+      const dropdown = parent.querySelector('.mobile-dropdown');
+
+      if (dropdown.classList.contains('active')) {
+        dropdown.classList.remove('active');
+        this.textContent = '+';
+      } else {
+        // Close other open dropdowns
+        document.querySelectorAll('.mobile-dropdown.active').forEach(item => {
+          item.classList.remove('active');
+          item.previousElementSibling.previousElementSibling.nextElementSibling.textContent = '+';
+        });
+
+        dropdown.classList.add('active');
+        this.textContent = '-';
+      }
+    });
+  });
+
+  // Set active page based on current URL
+  function setActivePage() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+    // For desktop nav
+    const desktopLinks = document.querySelectorAll('.navbar a');
+    desktopLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+
+        // If it's in a dropdown, make parent active too
+        const parentDropdown = link.closest('.dropdown');
+        if (parentDropdown) {
+          parentDropdown.querySelector('.dropbtn').classList.add('active');
+        }
+      }
+    });
+
+    // For mobile nav
+    const mobileLinks = document.querySelectorAll('.mobile-nav a');
+    mobileLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+
+        // If it's in a dropdown, expand it and make parent active
+        const parentDropdown = link.closest('.mobile-dropdown');
+        if (parentDropdown) {
+          parentDropdown.classList.add('active');
+          parentDropdown.previousElementSibling.textContent = '-';
+          parentDropdown.previousElementSibling.previousElementSibling.classList.add('active');
+        }
+      }
+    });
+  }
+
+  // Run when DOM is loaded
+  document.addEventListener('DOMContentLoaded', setActivePage);
+
+  // For demo purposes - manually setting active page
+  // Remove this in production and use the setActivePage function above
+  function setDemoActivePage(pageId) {
+    // Remove all active classes first
+    document.querySelectorAll('.navbar a, .mobile-nav a').forEach(link => {
+      link.classList.remove('active');
+    });
+
+    // Set active class for specified page
+    if (document.getElementById('nav-' + pageId)) {
+      document.getElementById('nav-' + pageId).classList.add('active');
+    }
+
+    if (document.getElementById('mobile-' + pageId)) {
+      document.getElementById('mobile-' + pageId).classList.add('active');
+
+      // If in dropdown, expand
+      const mobileLink = document.getElementById('mobile-' + pageId);
+      const parentDropdown = mobileLink.closest('.mobile-dropdown');
+      if (parentDropdown) {
+        parentDropdown.classList.add('active');
+        parentDropdown.previousElementSibling.textContent = '-';
+        parentDropdown.previousElementSibling.previousElementSibling.classList.add('active');
+      }
+    }
+  }
+
+  setDemoActivePage('academic');
+</script>
+</body>
+
+</html>
