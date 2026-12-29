@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curriculum Committee | Dhakne College</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f9ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #003366;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        section {
+            max-width: 960px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #003366;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @media screen and (max-width: 600px) {
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            table thead {
+                display: none;
+            }
+
+            table tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+                background-color: white;
+            }
+
+            table td {
+                text-align: left;
+                padding-left: 50%;
+                position: relative;
+            }
+
+            table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                font-weight: bold;
+                color: #003366;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Curriculum Committee</h1>
+        <p>Dr. Subhashrao Dhakne College of Computer Science & Data Science</p>
+    </header>
+
+    <section>
+        <h2>About the Curriculum Committee</h2>
+        <p>
+            The <strong>Curriculum Committee</strong> at <em>Dr. Subhashrao Dhakne College of Computer Science & Data
+                Science</em> plays a vital role in ensuring that the academic programs remain current, relevant, and
+            aligned with industry trends, university guidelines, and student needs.
+        </p><br>
+
+        <h3>Objectives:</h3>
+        <ul>
+            <li>To develop and periodically revise the curriculum as per academic advancements.</li>
+            <li>To integrate skill-based, interdisciplinary, and technology-driven subjects.</li>
+            <li>To gather feedback from students, faculty, alumni, and employers.</li>
+            <li>To ensure compliance with accreditation and quality benchmarks.</li>
+            <li>To enhance employability and industry relevance of the programs.</li>
+        </ul>
+
+        <div class="table-container">
+            <h2>Committee Members</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Sr. No.">1</td>
+                        <td data-label="Name"></td>
+                        <td data-label="Designation"></td>
+                        <td data-label="Role"></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Sr. No.">2</td>
+                        <td data-label="Name"></td>
+                        <td data-label="Designation"></td>
+                        <td data-label="Role"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Dr. Subhashrao Dhakne College | All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>

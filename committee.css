@@ -1,0 +1,128 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f9ff;
+    color: #333;
+    padding: 20px;
+  }
+  
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  header h1 {
+    font-size: 2.2rem;
+    color: #003366;
+  }
+  
+  header p {
+    font-size: 1rem;
+    color: #555;
+  }
+  .description-section {
+    max-width: 960px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    line-height: 1.6;
+  }
+  
+  .description-section h2,
+  .table-section h2 {
+    color: #003366;
+    margin-bottom: 15px;
+  }
+  
+  .description-section ul {
+    padding-left: 20px;
+    margin-top: 10px;
+  }
+  
+  .description-section li {
+    margin-bottom: 8px;
+  }
+  
+  /* Table Section */
+  .table-section {
+    max-width: 960px;
+    margin: auto;
+    overflow-x: auto;
+  }
+  
+  .iqac-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .iqac-table th,
+  .iqac-table td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .iqac-table th {
+    background-color: #004080;
+    color: white;
+  }
+  
+  .iqac-table tbody tr:hover {
+    background-color: #f0f8ff;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #777;
+  }
+  
+  /* Responsive Table */
+  @media screen and (max-width: 600px) {
+    .iqac-table thead {
+      display: none;
+    }
+  
+    .iqac-table, .iqac-table tbody, .iqac-table tr, .iqac-table td {
+      display: block;
+      width: 100%;
+    }
+  
+    .iqac-table tr {
+      margin-bottom: 15px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 10px;
+      border-radius: 6px;
+    }
+  
+    .iqac-table td {
+      text-align: left;
+      padding-left: 50%;
+      position: relative;
+    }
+  
+    .iqac-table td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 15px;
+      top: 14px;
+      font-weight: bold;
+      color: #004080;
+    }
+  }
+  

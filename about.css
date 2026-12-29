@@ -1,0 +1,238 @@
+/* style.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f9fc;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header */
+.college-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #fff;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  flex-wrap: wrap;
+  /* gap: 20px; */
+}
+
+.logo {
+  width: 170px;
+  height: auto;
+}
+
+.college-header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #070707, #085cc2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.college-header p {
+  color: black;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 0%;
+  }
+
+  100% {
+    background-position: 200%;
+  }
+}
+
+/* Navigation */
+.navbar {
+  background: #222;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.navbar li {
+  margin: 0 15px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #fff;
+  padding: 14px 20px;
+  display: block;
+  transition: background 0.3s, color 0.3s;
+}
+
+.navbar a:hover {
+  background: #00ffcc;
+  color: #222;
+  border-radius: 4px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.about-section,
+.mission,
+.vision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.text {
+  flex: 1 1 500px;
+  line-height: 2rem;
+}
+
+.text2 {
+  display: flex;
+  line-height: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.image img,
+.mission-img img,
+.vision img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+.mission,
+.vision {
+  background-color: #f5f7fa;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.mission h3,
+.vision h3 {
+  color: #005baa;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.mission p,
+.vision p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+ul li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+
+  .about-section,
+  .mission,
+  .vision {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .image img,
+  .mission-img img,
+  .vision img {
+    max-width: 90%;
+  }
+}
+
+.footer {
+  background-color: #003f5c;
+  color: #fff;
+  padding: 40px 20px 10px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin: 20px 0;
+}
+
+.footer-column h3,
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.footer-column p,
+.footer-column ul,
+.footer-column li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+  list-style: none;
+  margin: 5px 0;
+}
+
+.footer-column ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #00c9db;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 10px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    margin: 20px 0;
+  }
+}
