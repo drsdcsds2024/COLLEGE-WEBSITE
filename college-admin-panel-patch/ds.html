@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="course.css" />
+  <script defer src="script.js"></script>
+
+<link rel="stylesheet" href="admin-link.css">
+<script defer src="admin-link.js"></script>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<div class="syllabus-container">
+  <h1>Academic Syllabus for Data Science</h1>
+
+  <table id="syllabusTable">
+    <thead>
+      <tr>
+        <th>Sr No</th>
+        <th>Subject Name</th>
+        <th>Paper Code</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <h1>Ist Semester</h1>
+        <td>1.</td>
+        <td>Digital Electronics and 8086 Microprocessor</td>
+        <td>DS111-T</td>
+      </tr>
+      <tr>
+        <td>2.</td>
+        <td>Operating System I</td>
+        <td>DS112-T</td>
+      </tr>
+      <tr>
+        <td>3.</td>
+        <td>Lab Course I<br>(based on DS111-T and DS112-T)</td>
+        <td>DS121-T</td>
+      </tr>
+    </tbody>
+  </table><br><br>
+  <!--Table no 2-->
+  <table id="syllabusTable">
+    <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Subject Name</th>
+          <th>Paper Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <h1>IInd Semester</h1>
+          <td>1.</td>
+          <td>Digital Electronics and 8086 Microprocessor</td>
+          <td>DS111-T</td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Operating System I</td>
+          <td>DS112-T</td>
+        </tr>
+        <tr>
+          <td>3.</td>
+          <td>Lab Course I<br>(based on DS111-T and DS112-T)</td>
+          <td>DS121-T</td>
+        </tr>
+      </tbody>
+    </tbody>
+  </table><br><br>
+</div>
+<script>
+  // Toggle mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const offcanvasMenu = document.getElementById('offcanvasMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  const overlay = document.getElementById('overlay');
+
+  menuToggle.addEventListener('click', function () {
+    offcanvasMenu.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeMenu.addEventListener('click', function () {
+    offcanvasMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  overlay.addEventListener('click', function () {
+    offcanvasMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+
+  // Mobile Submenu Toggles
+  const submenuToggles = document.querySelectorAll('.submenu-toggle');
+
+  submenuToggles.forEach(toggle => {
+    toggle.addEventListener('click', function (e) {
+      const parent = this.parentNode;
+      const dropdown = parent.querySelector('.mobile-dropdown');
+
+      if (dropdown.classList.contains('active')) {
+        dropdown.classList.remove('active');
+        this.textContent = '+';
+      } else {
+        // Close other open dropdowns
+        document.querySelectorAll('.mobile-dropdown.active').forEach(item => {
+          item.classList.remove('active');
+          item.previousElementSibling.previousElementSibling.nextElementSibling.textContent = '+';
+        });
+
+        dropdown.classList.add('active');
+        this.textContent = '-';
+      }
+    });
+  });
+
+  // Set active page based on current URL
+  function setActivePage() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+    // For desktop nav
+    const desktopLinks = document.querySelectorAll('.navbar a');
+    desktopLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+
+        // If it's in a dropdown, make parent active too
+        const parentDropdown = link.closest('.dropdown');
+        if (parentDropdown) {
+          parentDropdown.querySelector('.dropbtn').classList.add('active');
+        }
+      }
+    });
+
+    // For mobile nav
+    const mobileLinks = document.querySelectorAll('.mobile-nav a');
+    mobileLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+
+        // If it's in a dropdown, expand it and make parent active
+        const parentDropdown = link.closest('.mobile-dropdown');
+        if (parentDropdown) {
+          parentDropdown.classList.add('active');
+          parentDropdown.previousElementSibling.textContent = '-';
+          parentDropdown.previousElementSibling.previousElementSibling.classList.add('active');
+        }
+      }
+    });
+  }
+
+  // Run when DOM is loaded
+  document.addEventListener('DOMContentLoaded', setActivePage);
+
+  // For demo purposes - manually setting active page
+  // Remove this in production and use the setActivePage function above
+  function setDemoActivePage(pageId) {
+    // Remove all active classes first
+    document.querySelectorAll('.navbar a, .mobile-nav a').forEach(link => {
+      link.classList.remove('active');
+    });
+
+    // Set active class for specified page
+    if (document.getElementById('nav-' + pageId)) {
+      document.getElementById('nav-' + pageId).classList.add('active');
+    }
+
+    if (document.getElementById('mobile-' + pageId)) {
+      document.getElementById('mobile-' + pageId).classList.add('active');
+
+      // If in dropdown, expand
+      const mobileLink = document.getElementById('mobile-' + pageId);
+      const parentDropdown = mobileLink.closest('.mobile-dropdown');
+      if (parentDropdown) {
+        parentDropdown.classList.add('active');
+        parentDropdown.previousElementSibling.textContent = '-';
+        parentDropdown.previousElementSibling.previousElementSibling.classList.add('active');
+      }
+    }
+  }
+
+  setDemoActivePage('academic');
+</script>
+</body>
+
+</html>

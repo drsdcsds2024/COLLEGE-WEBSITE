@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B.Sc. CS Semester Subjects</title>
+  <link rel="stylesheet" href="course.css">
+  /*<style>
+    /* body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      font-size: 14px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #004080;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      background-color: #004080;
+      color: white;
+      padding: 6px 12px;
+      margin-top: 30px;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .semester-table {
+      max-width: 750px;
+      margin: 0 auto 30px;
+      overflow-x: auto;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 400px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0066cc;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 13px;
+      }
+
+      th, td {
+        padding: 6px 8px;
+      }
+    }
+  </style> */
+
+<link rel="stylesheet" href="admin-link.css">
+<script defer src="admin-link.js"></script>
+</head>
+<body>
+
+<h2>B.Sc. Computer Science – Semester-wise Subjects</h2>
+
+<div id="tables-container"></div>
+
+<script>
+  const semesters = {
+    "I": [
+      { code: "CS101-T", name: "Computer Fundamentals" },
+      { code: "CS102-T", name: "Digital Electronics" },
+      { code: "CS103-T", name: "Microprocessor - I" },
+      { code: "CS104-T", name: "C Programming - I" },
+      { code: "CS105-T", name: "Communication Skill - I" },
+      { code: "CS106-T", name: "Mathematical Foundation" }
+    ],
+    "II": [
+      { code: "CS201-T", name: "Data Structure" },
+      { code: "CS202-T", name: "Operating System" },
+      { code: "CS203-T", name: "Microprocessor - II" },
+      { code: "CS204-T", name: "C Programming - II" },
+      { code: "CS205-T", name: "Communication Skill - II" },
+      { code: "CS206-T", name: "Numerical Computation Methods" }
+    ],
+    "III": [
+      { code: "CS301-T", name: "Advanced Data Structure" },
+      { code: "CS302-T", name: "Unix Operating System" },
+      { code: "CS303-T", name: "PC Maintenance" },
+      { code: "CS304-T", name: "Programming in CPP" },
+      { code: "CS305-T", name: "Database Management System" },
+      { code: "CS306-T", name: "Statistical Method" }
+    ],
+    "IV": [
+      { code: "CS401-T", name: "Software Engineering" },
+      { code: "CS402-T", name: "Fedora" },
+      { code: "CS403-T", name: "Basics of Networking" },
+      { code: "CS404-T", name: "Core Java" },
+      { code: "CS405-T", name: "Advanced DBMS" },
+      { code: "CS406-T", name: "Web Fundamental" }
+    ],
+    "V": [
+      { code: "CS501-T", name: "Software Cost Estimation" },
+      { code: "CS502-T", name: "Basic of Android O.S." },
+      { code: "CS503-T", name: "Core Java-II" },
+      { code: "CS504-T", name: "Basic of Computer Graphics" },
+      { code: "CS505-T", name: "Beginners Programming with PHP" },
+      { code: "CS506-T", name: "Basic of ASP.Net" },
+      { code: "CS507-T", name: "Data Mining" },
+      { code: "CS508-T", name: "Advanced Networking" }
+    ]
+  };
+
+  const container = document.getElementById("tables-container");
+
+for (const sem in semesters) {
+  const block = document.createElement("div");
+  block.className = "semester-block";
+
+  const heading = document.createElement("h3");
+  heading.textContent = `Semester ${sem}`;
+  block.appendChild(heading);
+
+  const tableWrapper = document.createElement("div");
+  tableWrapper.className = "table-wrapper";
+
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  thead.innerHTML = `<tr><th>Sr. No.</th><th>Subject Code</th><th>Subject Name</th></tr>`;
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  semesters[sem].forEach((subject, index) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${index + 1}</td><td>${subject.code}</td><td>${subject.name}</td>`;
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+  tableWrapper.appendChild(table);
+  block.appendChild(tableWrapper);
+  container.appendChild(block);
+}
+</script>
+
+
+</body>
+</html>

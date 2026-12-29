@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <main class="admin-wrap">
+    <header class="admin-head"><a href="index.html">← Back to Website</a><h1>College Admin Panel</h1><p>Committee Management</p></header>
+    <section id="loginPanel" class="panel">
+      <h2>Admin Login</h2>
+      <form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Login</button></form>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+    <section id="managerPanel" class="panel" hidden>
+      <div class="manager-title"><h2>Manage Committees</h2><button id="logoutBtn" class="secondary" type="button">Logout</button></div>
+      <form id="committeeForm" class="committee-form">
+        <input type="hidden" id="recordId">
+        <label>Committee Name<input id="committeeName" required placeholder="e.g. IQAC Committee"></label>
+        <label>Member Name<input id="memberName" required></label>
+        <label>Designation<input id="designation" placeholder="e.g. Chairperson"></label>
+        <label>Academic Year<input id="academicYear" placeholder="2026-27"></label>
+        <label>Display Order<input id="displayOrder" type="number" value="0"></label>
+        <label class="check-label"><input id="isActive" type="checkbox" checked> Active / Visible on website</label>
+        <div class="form-actions"><button type="submit" id="saveBtn">Save Member</button><button type="button" id="clearBtn" class="secondary">Clear</button></div>
+      </form>
+      <p id="managerMessage" class="message" role="status"></p>
+      <h3>Committee Members</h3><div class="table-wrap"><table><thead><tr><th>Committee</th><th>Member</th><th>Designation</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead><tbody id="committeeRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+    </section>
+    <p class="security-note">Authorized college administrator access only.</p>
+  </main>
+</body>
+</html>

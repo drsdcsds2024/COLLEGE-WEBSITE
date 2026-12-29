@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Science Department | Dhakne College</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f9ff;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 10px auto;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #003366;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .section-header:hover {
+            background: #0055aa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 80%;
+            /* border-collapse: collapse;
+            margin-top: 20px; */
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+        }
+
+        thead tr:nth-child(2) th {
+            background: #0055aa;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            background: #e8f0ff;
+        }
+
+        .highlight {
+            background-color: #fcd116;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                background: white;
+            }
+
+            td {
+                padding-left: 50%;
+                position: relative;
+                text-align: left;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                font-weight: bold;
+                color: #003366;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+
+            .section-header,
+            .section-content {
+                padding: 12px;
+            }
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 10px;
+                border: 1px solid #ccc;
+            }
+
+            td {
+                padding-left: 50%;
+                position: relative;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                font-weight: bold;
+                color: #003366;
+            }
+        }
+    </style>
+
+<link rel="stylesheet" href="admin-link.css">
+<script defer src="admin-link.js"></script>
+</head>
+
+<body>
+
+    <h1>Department of Computer Science</h1>
+
+    <!-- Eligibility -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">Eligibility Criteria</div>
+        <div class="section-content">
+            <ul>
+                <li>Passed 12th Science (HSC) .</li>
+                <li>Minimum 45% marks for open category.</li>
+                <li>Minimum 40% marks for reserved category.</li>
+                <li>Direct admission through merit-based selection.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Intake Capacity -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">Intake Capacity</div>
+        <div class="section-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Intake</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Course">B.Sc. Computer Science</td>
+                        <td data-label="Intake">60</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Fee Structure -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">Fee Structure</div>
+        <div class="section-content">
+            <h2>Dr. Subhashrao Dhakne College of Computer Science<br>Course: Computer Science</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">Particulars</th>
+                        <th colspan="4">College Fee Structure</th>
+                    </tr>
+                    <tr>
+                        <th>University Fee</th>
+                        <th>First Year</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight">Tuition Fee</td>
+                        <td>14950</td>
+                        <td>14950</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Development Fee</td>
+                        <td>----</td>
+                        <td>1495</td>
+                    </tr><br>
+                    <th colspan="5">College Fees</th>
+
+                    <tr>
+                        <td>Entrance Fee</td>
+                        <td>50</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>Laboratory Fee</td>
+                        <td>11500</td>
+                        <td>11500</td>
+                    </tr>
+                    <tr>
+                        <td>Library Fee</td>
+                        <td>50</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Gym Khana</td>
+                        <td>194</td>
+                        <td>194</td>
+                    </tr>
+                    <tr>
+                        <td>Extra Curricular Activity</td>
+                        <td>75</td>
+                        <td>75</td>
+                    </tr>
+                    <tr>
+                        <td>College Magazine Fee</td>
+                        <td>50</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>Computer Training</td>
+                        <td>50</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>Registration Charge</td>
+                        <td>25</td>
+                        <td>25</td>
+                    </tr>
+                    <tr>
+                        <td>University DELP</td>
+                        <td>110</td>
+                        <td>110</td>
+                    </tr>
+                    <tr>
+                        <td>University Sports Fund</td>
+                        <td>10</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>Ashwamedh</td>
+                        <td>4</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Aid Fund</td>
+                        <td>15</td>
+                        <td>15</td>
+                    </tr>
+                    <tr>
+                        <td>Student Welfare</td>
+                        <td>20</td>
+                        <td>20</td>
+                    </tr>
+                    <tr>
+                        <td>University Student Insurance</td>
+                        <td>10</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>Youth Festival Charges</td>
+                        <td>150</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>Student ID</td>
+                        <td>10</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Eligibility Fee</td>
+                        <td>----</td>
+                        <td>461</td>
+                    </tr>
+                    <tr>
+                        <td>Project Fee / Practical</td>
+                        <td>----</td>
+                        <td>1000</td>
+                    </tr>
+                    <tr>
+                        <td>Seminar Fee</td>
+                        <td>75</td>
+                        <td>75</td>
+                    </tr>
+                    <tr>
+                        <td>Session Fee</td>
+                        <td>100</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Study Tour</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>Library Deposit</td>
+                        <td>----</td>
+                        <td>1000</td>
+                    </tr>
+                    <tr>
+                        <td>E- Suvidha </td>
+                        <td>----</td>
+                        <td>----</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>Total College Fee</td>
+                        <td>12,498</td>
+                        <td>15,049</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Grand Total Fee (Tuition + Development + Other Fee):
+                            <strong>27,448 | 31,494 </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- Required Documents -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">Required Documents</div>
+        <div class="section-content">
+            <ul>
+                <li>10th & 12th Mark Sheets</li>
+                <li>Transfer Certificate (TC)</li>
+                <li>Migration Certificate (if applicable)</li>
+                <li>Caste Certificate (if applicable)</li>
+                <li>Aadhar Card Copy</li>
+                <li>Passport Size Photos (5 copies)</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Dr. Subhashrao Dhakne College | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const isVisible = content.style.display === 'block';
+            document.querySelectorAll('.section-content').forEach(div => div.style.display = 'none');
+            content.style.display = isVisible ? 'none' : 'block';
+        }
+    </script>
+
+</body>
+
+</html>
