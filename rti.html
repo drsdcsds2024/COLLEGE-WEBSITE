@@ -1,5 +1,213 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Right to Information (RTI) | Dr. Subhashrao Dhakne College</title><meta name="description" content="Information and official links relating to the Right to Information."><link rel="stylesheet" href="student.css"><link rel="stylesheet" href="admin-link.css"><script defer src="admin-link.js"></script></head><body>
-<div id="college-home-bar" style="background:#003366;color:#fff;padding:10px 16px;text-align:center;font-family:Arial,sans-serif;font-size:14px;position:relative;z-index:9999;"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:700;">Dr. Subhashrao Dhakne College of Computer Science &amp; Data Science</a><span style="padding:0 8px;">|</span><a href="index.html" style="color:#fff;text-decoration:underline;">Home</a></div>
-<div class="student-top"><a href="index.html">← Back to Home</a></div><header class="hero"><p class="kicker">DR. SUBHASHRAO DHAKNE COLLEGE</p><h1>Right to Information (RTI)</h1><p>Information and official links relating to the Right to Information.</p></header><main class="content">
-<section class="section"><h2>Right to Information</h2><p>The Right to Information Act, 2005 provides a legal framework for citizens to seek information from public authorities, subject to the Act and its exemptions. The applicability of the Act to an institution depends on its legal status and the relevant provisions; this page does not declare the college a public authority.</p><p><a class="student-button" href="https://rti.maharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra RTI Portal →</a> <a class="student-button" href="https://rtionline.maharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra Online RTI →</a></p><p>The Maharashtra online filing portal is intended for Maharashtra Government departments / public authorities listed on that portal. Check the portal's instructions before filing.</p></section>
-<section class="section"><h2>College RTI disclosures and officers</h2><p>The following details must be added only after legal / management verification and formal appointment, where applicable:</p><ul><li>Whether the institution is covered by the RTI Act — confirmation awaited</li><li>Public Information Officer (PIO) details, if applicable — awaiting formal designation</li><li>First Appellate Authority details, if applicable — awaiting formal designation</li><li>Applicable disclosure documents and application procedure — awaiting verification</li></ul><p>For general college enquiries, contact <a href="mailto:drsdcsds2024@gmail.com">drsdcsds2024@gmail.com</a>. This is not an RTI filing address unless formally designated.</p></section><section class="section"><h2>Latest Updates Published by College</h2><div data-institutional-section="rti"><p>Loading published information…</p></div></section></main><footer class="student-footer"><a href="index.html">Home</a> · <a href="mandatory-disclosure.html">Public Disclosure</a> · <a href="contact.html">Contact</a></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="public-content.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Right to Information (RTI) | Dr. Subhashrao Dhakne College</title>
+  <meta name="description" content="Institutional profile, public disclosures and Right to Information guidance for Dr. Subhashrao Dhakne College of Computer Science & Data Science, Jalna.">
+  <link rel="stylesheet" href="student.css">
+  <link rel="stylesheet" href="admin-link.css">
+  <script defer src="admin-link.js"></script>
+  <style>
+    :root{--rti-navy:#12365a;--rti-blue:#1769aa;--rti-gold:#d9a441;--rti-ink:#243447;--rti-muted:#5e6b78;--rti-bg:#f3f6fa}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--rti-bg);color:var(--rti-ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+    .rti-homebar{background:var(--rti-navy);color:#fff;padding:10px 16px;text-align:center}
+    .rti-homebar a{color:#fff;text-decoration:none;font-weight:700}
+    .rti-brand{background:#fff;border-bottom:1px solid #e2e8f0;padding:18px 20px}
+    .rti-brand-inner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:18px}
+    .rti-brand img{width:86px;height:86px;object-fit:contain}
+    .rti-brand h2{margin:0;color:var(--rti-navy);font-size:clamp(18px,3vw,25px);line-height:1.25}
+    .rti-brand p{margin:5px 0 0;color:var(--rti-muted);font-size:14px}
+    .rti-hero{background:linear-gradient(120deg,#12365a,#1769aa);color:#fff;padding:44px 20px}
+    .rti-hero-inner{max-width:1120px;margin:auto}
+    .rti-hero .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#f4d58b;font-weight:700}
+    .rti-hero h1{font-size:clamp(30px,5vw,44px);margin:8px 0 10px;line-height:1.15}
+    .rti-hero p{max-width:800px;margin:0;color:#edf4fb}
+    .rti-wrap{max-width:1120px;margin:28px auto;padding:0 18px 42px}
+    .rti-section{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:24px;margin:18px 0;box-shadow:0 5px 18px rgba(20,45,75,.045)}
+    .rti-section h2{margin:0 0 14px;color:var(--rti-navy);font-size:23px}
+    .rti-section h3{color:var(--rti-navy);font-size:17px;margin:18px 0 8px}
+    .rti-section p{margin:8px 0}
+    .rti-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+    .rti-item{padding:14px;border:1px solid #e3eaf2;border-radius:9px;background:#fbfdff}
+    .rti-item b{display:block;color:var(--rti-navy);margin-bottom:3px}
+    .rti-table{width:100%;border-collapse:collapse;margin:12px 0}
+    .rti-table th,.rti-table td{border:1px solid #dce4ed;padding:10px;text-align:left}
+    .rti-table th{background:#edf3f9;color:var(--rti-navy)}
+    .rti-note{background:#fff8e8;border-left:4px solid var(--rti-gold);padding:13px 15px;border-radius:5px;margin:14px 0}
+    .rti-muted{color:var(--rti-muted)}
+    .rti-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .rti-button{display:inline-block;background:var(--rti-blue);color:#fff!important;text-decoration:none;padding:10px 15px;border-radius:7px;font-weight:700}
+    .rti-button.secondary{background:#edf3f9;color:var(--rti-navy)!important}
+    .rti-footer{background:var(--rti-navy);color:#fff;text-align:center;padding:20px}
+    .rti-footer a{color:#fff}
+    @media(max-width:600px){.rti-brand-inner{align-items:flex-start}.rti-brand img{width:65px;height:65px}.rti-section{padding:17px}.rti-table{font-size:14px}.rti-table th,.rti-table td{padding:7px}}
+  </style>
+</head>
+<body>
+  <div class="rti-homebar"><a href="index.html">Dr. Subhashrao Dhakne College of Computer Science &amp; Data Science</a> &nbsp; | &nbsp; <a href="index.html">Home</a></div>
+  <div class="rti-brand"><div class="rti-brand-inner">
+    <a href="index.html" aria-label="College home"><img src="Doc2_page-0001(1).png" alt="College logo"></a>
+    <div><h2>DR. SUBHASHRAO DHAKNE COLLEGE</h2><p>OF COMPUTER SCIENCE &amp; DATA SCIENCE · ROHANWADI, JALNA</p></div>
+  </div></div>
+  <header class="rti-hero"><div class="rti-hero-inner">
+    <div class="eyebrow">Institutional Information</div>
+    <h1>Right to Information (RTI)</h1>
+    <p>Institutional profile, public disclosures and guidance relating to the Right to Information Act, 2005.</p>
+  </div></header>
+
+  <main class="rti-wrap">
+    <section class="rti-section">
+      <h2>1. About the Right to Information Act, 2005</h2>
+      <p>The Right to Information Act, 2005 provides a framework for citizens to request information from public authorities, subject to the provisions and exemptions of the Act. The Act also promotes transparency and accountability in public administration.</p>
+      <div class="rti-note"><b>Important applicability note:</b> The College is described as unaided and students may receive eligible scholarships through MahaDBT. These facts alone do not determine whether the institution is a “public authority” under Section 2(h) of the RTI Act. The institution’s legal status, ownership, control and nature of government financing must be verified by the management. No college-level Public Information Officer or First Appellate Authority is being represented on this page unless supported by a formal designation order.</div>
+      <div class="rti-links">
+        <a class="rti-button" href="https://rti.maharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra RTI Portal</a>
+        <a class="rti-button secondary" href="https://rtionline.maharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra Online RTI</a>
+        <a class="rti-button secondary" href="https://rti.gov.in/" target="_blank" rel="noopener">RTI Government of India</a>
+      </div>
+      <p class="rti-muted">Please check the relevant portal’s list of public authorities and filing instructions before submitting an application. The general college email shown below is for college enquiries and is not an RTI filing address unless formally notified.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>2. About the Institution</h2>
+      <div class="rti-grid">
+        <div class="rti-item"><b>Name of the College</b>Dr. Subhashrao Dhakne College of Computer Science &amp; Data Science</div>
+        <div class="rti-item"><b>Management / Sponsoring Institution</b>Kai. Dr. Subhashrao Dhakne Bahuuddeshiy Sevabhavi Sanstha, Jalna</div>
+        <div class="rti-item"><b>Year of Establishment</b>2024</div>
+        <div class="rti-item"><b>Institution Type</b>Unaided</div>
+        <div class="rti-item"><b>Affiliating University</b>Dr. Babasaheb Ambedkar Marathwada University, Chhatrapati Sambhajinagar</div>
+        <div class="rti-item"><b>Address</b>Ghansawangi Road, Rohanwadi, Jalna, Maharashtra – 431203</div>
+        <div class="rti-item"><b>Email</b><a href="mailto:drsdcsds2024@gmail.com">drsdcsds2024@gmail.com</a></div>
+        <div class="rti-item"><b>Website</b><a href="https://college-website-4nz.pages.dev/" target="_blank" rel="noopener">college-website-4nz.pages.dev</a></div>
+        <div class="rti-item"><b>AISHE Code</b>C-75263</div>
+        <div class="rti-item"><b>Principal</b>Gajanan Bhagwanrao Kakde</div>
+      </div>
+      <p class="rti-muted">Telephone contact: Not published in this RTI section.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>3. Courses Offered</h2>
+      <ul><li>B.Sc. Computer Science</li><li>B.Sc. Data Science</li></ul>
+    </section>
+
+    <section class="rti-section">
+      <h2>4. Student Enrolment – Academic Year 2026–2027</h2>
+      <table class="rti-table">
+        <thead><tr><th>Programme</th><th>First Year</th><th>Second Year</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>B.Sc. Computer Science</td><td>56</td><td>27</td><td>83</td></tr>
+          <tr><td>B.Sc. Data Science</td><td>31</td><td>7</td><td>38</td></tr>
+          <tr><th>Total Students</th><th>87</th><th>34</th><th>121</th></tr>
+        </tbody>
+      </table>
+      <p class="rti-muted">Student figures are based on the information supplied by the College for 2026–2027.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>5. Infrastructure and Facilities</h2>
+      <div class="rti-grid">
+        <div class="rti-item">Computer Laboratories</div><div class="rti-item">Library</div>
+        <div class="rti-item">Internet / Wi-Fi</div><div class="rti-item">Smart Classrooms</div>
+        <div class="rti-item">Seminar Hall</div><div class="rti-item">CCTV Surveillance</div>
+        <div class="rti-item">Sports Facilities</div><div class="rti-item">Drinking Water</div>
+        <div class="rti-item">Separate Washrooms</div>
+      </div>
+    </section>
+
+    <section class="rti-section">
+      <h2>6. Institutional Committees</h2>
+      <ul>
+        <li>Student Grievance Redressal Committee</li>
+        <li>Anti-Ragging Committee</li>
+        <li>Women’s Grievance Committee</li>
+        <li>Student Welfare Committee</li>
+      </ul>
+      <p class="rti-muted">Committee composition, meeting minutes and current appointment orders may be published separately after verification and approval.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>7. Recognition, Affiliation and Institutional Records</h2>
+      <ul>
+        <li>Government recognition / approval documents – stated as available at the College.</li>
+        <li>University affiliation documents – stated as available at the College.</li>
+        <li>AISHE Certificate – AISHE Code: C-75263.</li>
+        <li>Academic Calendar.</li>
+        <li>College Prospectus.</li>
+        <li>Approved Fee Structure.</li>
+        <li>Annual Report.</li>
+      </ul>
+      <p class="rti-muted">Copies should be uploaded here only after checking that each document is current and approved for public release.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>8. Section 4(1)(b) – Proactive Disclosure (17 Manuals)</h2>
+      <p>The following headings provide an organised disclosure index. Detailed documents, where applicable, should be uploaded after verification by the management. Items marked “To be published” are not being presented as verified facts.</p>
+      <ol>
+        <li><b>Particulars of the Organisation:</b> College profile, objectives, functions and institutional structure – basic profile provided above; approved organisational chart to be published.</li>
+        <li><b>Powers and Duties of Officers and Employees:</b> To be published from approved service rules and duty orders.</li>
+        <li><b>Decision-Making Process:</b> To be published from approved institutional procedures.</li>
+        <li><b>Norms for Discharge of Functions:</b> To be published from applicable university, government and institutional rules.</li>
+        <li><b>Rules, Regulations, Instructions and Manuals:</b> Applicable Act, university statutes, ordinances and institutional rules – verified copies to be uploaded.</li>
+        <li><b>Categories of Documents Held:</b> Recognition, affiliation, AISHE, academic calendar, prospectus, fee structure and annual report, subject to public disclosure approval.</li>
+        <li><b>Public Consultation / Representation Arrangements:</b> To be published, if applicable.</li>
+        <li><b>Boards, Councils, Committees and Other Bodies:</b> Committee names are listed above; approved constitution orders and meeting details to be published.</li>
+        <li><b>Directory of Officers and Employees:</b> To be published after verification and approval.</li>
+        <li><b>Monthly Remuneration:</b> To be published only where legally applicable and approved for disclosure.</li>
+        <li><b>Budget and Expenditure:</b> To be published where applicable, based on approved financial statements.</li>
+        <li><b>Subsidy Programmes:</b> Eligible student scholarship information, including relevant MahaDBT scheme links; scheme-wise details to be verified.</li>
+        <li><b>Concessions, Permits or Authorisations:</b> To be published, if applicable.</li>
+        <li><b>Information Available Electronically:</b> College website, prospectus and published institutional information.</li>
+        <li><b>Facilities for Obtaining Information:</b> College office contact details and applicable official RTI portal links.</li>
+        <li><b>Names, Designations and Other Particulars of Public Information Officers:</b> Not published; formal applicability and appointment status require verification.</li>
+        <li><b>Other Prescribed Information / Updates:</b> To be updated as applicable under the Act and relevant rules.</li>
+      </ol>
+    </section>
+
+    <section class="rti-section">
+      <h2>9. RTI Application Procedure</h2>
+      <ol>
+        <li>Identify the public authority that holds the information requested.</li>
+        <li>Check whether that authority is listed on the relevant government RTI portal.</li>
+        <li>Submit the application in the prescribed manner and pay the applicable fee, if any.</li>
+        <li>Keep the application acknowledgement / receipt for reference.</li>
+        <li>If an application is rejected or no response is received within the applicable period, follow the appeal procedure under the Act and applicable rules.</li>
+      </ol>
+      <p class="rti-muted">Application fees, timelines, exemptions and appeal procedures depend on the applicable Act, rules and public authority. Refer to the official portal for current instructions.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>10. Public Information Officer and First Appellate Authority</h2>
+      <p><b>Public Information Officer (PIO):</b> No college-level designation details are published on this page at present.</p>
+      <p><b>First Appellate Authority:</b> No college-level designation details are published on this page at present.</p>
+      <div class="rti-note">These details will be added only if the institution is determined to be covered by the RTI Act and the competent authority issues formal appointment / designation orders. The Principal’s name above is not a substitute for a PIO designation.</div>
+    </section>
+
+    <section class="rti-section">
+      <h2>11. Contact for General College Enquiries</h2>
+      <p><b>Dr. Subhashrao Dhakne College of Computer Science &amp; Data Science</b><br>Ghansawangi Road, Rohanwadi, Jalna, Maharashtra – 431203<br>Email: <a href="mailto:drsdcsds2024@gmail.com">drsdcsds2024@gmail.com</a></p>
+      <p class="rti-muted">This email address is for general college enquiries. It should not be treated as an RTI submission address unless formally notified by the competent authority.</p>
+    </section>
+
+    <section class="rti-section">
+      <h2>12. Documents and Downloads</h2>
+      <p>The College may publish verified copies of the following records in this section:</p>
+      <ul>
+        <li>Government Recognition / Approval Letter</li>
+        <li>University Affiliation Letter</li>
+        <li>AISHE Certificate</li>
+        <li>Academic Calendar</li>
+        <li>College Prospectus</li>
+        <li>Approved Fee Structure</li>
+        <li>Annual Report</li>
+        <li>Approved Committee Constitution Orders</li>
+        <li>Applicable RTI policy / designation orders, if any</li>
+      </ul>
+      <p class="rti-muted">Documents will be linked here after the College uploads and verifies the public versions.</p>
+      <div class="rti-links"><a class="rti-button secondary" href="mandatory-disclosure.html">View Public Disclosure</a><a class="rti-button secondary" href="contact.html">Contact College</a><a class="rti-button secondary" href="index.html">Back to Home</a></div>
+    </section>
+  </main>
+  <footer class="rti-footer">© 2027 Dr. Subhashrao Dhakne College of Computer Science &amp; Data Science, Jalna. All rights reserved. · <a href="index.html">Home</a></footer>
+</body>
+</html>
