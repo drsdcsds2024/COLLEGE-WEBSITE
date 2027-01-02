@@ -33,3 +33,16 @@ with check (exists (select 1 from public.admin_users a where a.user_id = auth.ui
 
 create index if not exists institutional_content_section_order_idx
 on public.institutional_content(section_key, display_order, created_at);
+
+-- Publish the college's currently stated Vision and Mission as editable Admin records.
+insert into public.institutional_content (section_key, title, content, display_order, is_active)
+select 'vision-mission', 'Our Vision',
+'Our vision is to become a center of excellence in computing and data innovation, where education, research, and ethics converge to shape the leaders of tomorrow. We envision a future where our graduates are technically skilled, socially responsible, and globally competitive. By nurturing critical thinking, creativity, and a passion for lifelong learning, we empower students to solve real-world problems using the power of technology and data. We aim to create an academic ecosystem that inspires innovation, encourages collaboration, and drives meaningful digital transformation.',
+10, true
+where not exists (select 1 from public.institutional_content where section_key='vision-mission' and title='Our Vision');
+
+insert into public.institutional_content (section_key, title, content, display_order, is_active)
+select 'vision-mission', 'Our Mission',
+'Our mission is to deliver high-quality, industry-relevant education that prepares students to excel in Computer Science, Data Science, and Emerging Technologies. We are committed to fostering academic excellence through innovative teaching, practical learning and research programs; empowering students with technical, analytical and leadership skills; cultivating ethical and socially responsible professionals; and building strong industry-academic partnerships to align with future demands.',
+20, true
+where not exists (select 1 from public.institutional_content where section_key='vision-mission' and title='Our Mission');
