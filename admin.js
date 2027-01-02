@@ -99,7 +99,7 @@ const contentTypes = {
     ]},
     {key:'title',label:'Title / Item Name',required:true},{key:'content',label:'Details / Description',type:'textarea'},
     {key:'academic_year',label:'Academic Year (if applicable)'},{key:'link_url',label:'Website Link (optional)'},
-    {key:'attachment_url',label:'PDF / Document / Image (optional)',type:'file',accept:'.pdf,.doc,.docx,.jpg,.jpeg,.png'},
+    {key:'attachment_url',label:'PDF / Document / Images (up to 10 files)',type:'file',accept:'.pdf,.doc,.docx,.jpg,.jpeg,.png',multiple:true},
     {key:'display_order',label:'Display Order',type:'number'}
   ],columns:[['section_key','Section'],['title','Title'],['academic_year','Academic Year']]}
 };
@@ -112,6 +112,7 @@ function makeField(field) {
     (field.options||[]).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;input.appendChild(option);});
   } else input.type=field.type==='date'?'date':field.type==='number'?'number':field.type==='file'?'file':'text';
   if(field.accept) input.accept=field.accept;
+  if(field.multiple) input.multiple=true;
   if(field.required) input.required=true;
   if(field.type==='textarea') { input.rows=4; input.style.width='100%'; input.style.padding='10px'; }
   wrap.appendChild(input); return wrap;
@@ -177,9 +178,13 @@ $('contentForm').addEventListener('submit',async e=>{
     for(const field of config.fields) {
       const input=$('field_'+field.key);
       if(field.type==='file') {
-        const file=input.files[0];
-        if(file) row[field.key]=await uploadContentFile(file,config.table);
-        else if(field.required && !id) throw new Error(field.label+' निवडा.');
+        const files=Array.from(input.files||[]);
+        if(field.multiple && files.length>10) throw new Error('एका वेळी जास्तीत जास्त 10 फाइल्स निवडा.');
+        if(files.length) {
+          const uploaded=[];
+          for(const file of files) uploaded.push(await uploadContentFile(file,config.table));
+          row[field.key]=field.multiple?JSON.stringify(uploaded):uploaded[0];
+        } else if(field.required && !id) throw new Error(field.label+' निवडा.');
       } else if(field.type==='number') row[field.key]=Number(input.value)||0;
       else if(field.type==='date') { if(input.value) row[field.key]=input.value; else if(field.key==='event_date') row[field.key]=null; }
       else row[field.key]=input.value.trim();
