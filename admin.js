@@ -75,7 +75,7 @@ const contentTypes = {
   events: {table:'events',title:'Events',fields:[
     {key:'title',label:'Event Title',required:true},{key:'description',label:'Description',type:'textarea'},
     {key:'event_date',label:'Event Date',type:'date'},{key:'location',label:'Venue / Location'},
-    {key:'image_url',label:'Event Photo',type:'file',accept:'image/*'}
+    {key:'image_url',label:'Event Photos (select up to 5)',type:'file',accept:'image/*',multiple:true,maxFiles:5}
   ],columns:[['title','Title'],['event_date','Date'],['location','Location']]},
   faculty: {table:'faculty',title:'Staff / Faculty',fields:[
     {key:'name',label:'Staff Name',required:true},{key:'designation',label:'Designation'},
@@ -88,7 +88,7 @@ const contentTypes = {
   ],columns:[['title','Title'],['notice_date','Date']]},
   gallery: {table:'gallery',title:'Gallery',fields:[
     {key:'title',label:'Photo Title'},{key:'description',label:'Description'},
-    {key:'image_url',label:'Photo',type:'file',accept:'image/*',required:true},{key:'display_order',label:'Display Order',type:'number'}
+    {key:'image_url',label:'Photos (select up to 5)',type:'file',accept:'image/*',required:true,multiple:true,maxFiles:5},{key:'display_order',label:'Display Order',type:'number'}
   ],columns:[['title','Title'],['display_order','Display Order']]},
   institutional: {table:'institutional_content',title:'Institutional Information',fields:[
     {key:'section_key',label:'Information Section',type:'select',required:true,options:[
@@ -113,6 +113,7 @@ function makeField(field) {
   } else input.type=field.type==='date'?'date':field.type==='number'?'number':field.type==='file'?'file':'text';
   if(field.accept) input.accept=field.accept;
   if(field.multiple) input.multiple=true;
+  if(field.maxFiles) input.dataset.maxFiles=String(field.maxFiles);
   if(field.required) input.required=true;
   if(field.type==='textarea') { input.rows=4; input.style.width='100%'; input.style.padding='10px'; }
   wrap.appendChild(input); return wrap;
@@ -135,7 +136,7 @@ function clearContentForm() {
 }
 async function uploadContentFile(file,table) {
   const safeName=file.name.toLowerCase().replace(/[^a-z0-9._-]/g,'-');
-  const path=table+'/'+Date.now()+'-'+safeName;
+  const path=table+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safeName;
   const {error}=await supabaseClient.storage.from('college-media').upload(path,file,{upsert:false});
   if(error) throw error;
   const {data}=supabaseClient.storage.from('college-media').getPublicUrl(path);
@@ -175,23 +176,33 @@ $('contentForm').addEventListener('submit',async e=>{
   e.preventDefault(); const config=contentTypes[activeContentType]; const id=$('contentRecordId').value;
   const row={is_active:$('contentActive').checked};
   try {
+    let galleryImageUrls=[];
     for(const field of config.fields) {
       const input=$('field_'+field.key);
       if(field.type==='file') {
         const files=Array.from(input.files||[]);
-        if(field.multiple && files.length>10) throw new Error('एका वेळी जास्तीत जास्त 10 फाइल्स निवडा.');
+        const maxFiles=field.maxFiles||1;
+        if(files.length>maxFiles) throw new Error('एका वेळी जास्तीत जास्त '+maxFiles+' फोटो निवडा.');
         if(files.length) {
           const uploaded=[];
           for(const file of files) uploaded.push(await uploadContentFile(file,config.table));
-          row[field.key]=field.multiple?JSON.stringify(uploaded):uploaded[0];
+          if(config.table==='gallery' && field.key==='image_url') galleryImageUrls=uploaded;
+          else row[field.key]=field.multiple?JSON.stringify(uploaded):uploaded[0];
         } else if(field.required && !id) throw new Error(field.label+' निवडा.');
       } else if(field.type==='number') row[field.key]=Number(input.value)||0;
       else if(field.type==='date') { if(input.value) row[field.key]=input.value; else if(field.key==='event_date') row[field.key]=null; }
       else row[field.key]=input.value.trim();
     }
-    const result=id?await supabaseClient.from(config.table).update(row).eq('id',id):await supabaseClient.from(config.table).insert(row);
-    if(result.error) throw result.error;
-    message('contentMessage',id?'Updated successfully.':'Added successfully. Website content saved.',true);
+    if(config.table==='gallery' && galleryImageUrls.length) {
+      if(id) throw new Error('Gallery मध्ये फोटो वाढवण्यासाठी नवीन नोंद तयार करा.');
+      const galleryRows=galleryImageUrls.map((url,index)=>({...row,image_url:url,display_order:(Number(row.display_order)||0)+index}));
+      const result=await supabaseClient.from('gallery').insert(galleryRows);
+      if(result.error) throw result.error;
+    } else {
+      const result=id?await supabaseClient.from(config.table).update(row).eq('id',id):await supabaseClient.from(config.table).insert(row);
+      if(result.error) throw result.error;
+    }
+    message('contentMessage',id?'Updated successfully.':(config.table==='gallery' && galleryImageUrls.length?galleryImageUrls.length+' photos added successfully.':'Added successfully. Website content saved.'),true);
     clearContentForm(); await loadContentRows();
   } catch(error) { message('contentMessage',error.message||'Save failed.'); }
 });
