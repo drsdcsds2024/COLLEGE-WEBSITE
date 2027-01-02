@@ -25,7 +25,15 @@ async function renderEvents() {
   if(error || !data?.length) { addTextElement(target,'p',error?'Events are temporarily unavailable.':'No events published yet.'); return; }
   data.forEach(item=>{
     const card=document.createElement('article'); card.className='live-content-card';
-    if(item.image_url) { const img=document.createElement('img'); img.src=item.image_url; img.alt=item.title||'College event'; card.appendChild(img); }
+    if(item.image_url) {
+      let eventImages=[];
+      try { const parsed=JSON.parse(item.image_url); eventImages=Array.isArray(parsed)?parsed:[item.image_url]; }
+      catch { eventImages=[item.image_url]; }
+      eventImages.filter(Boolean).forEach((url,index)=>{
+        const img=document.createElement('img'); img.src=url; img.alt=(item.title||'College event')+' photo '+(index+1);
+        img.loading='lazy'; card.appendChild(img);
+      });
+    }
     addTextElement(card,'h3',item.title); if(item.event_date) addTextElement(card,'p',item.event_date);
     if(item.location) addTextElement(card,'p','Venue: '+item.location);
     if(item.description) addTextElement(card,'p',item.description);
