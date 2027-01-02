@@ -167,7 +167,7 @@ $('contentForm').addEventListener('submit',async e=>{
         if(file) row[field.key]=await uploadContentFile(file,config.table);
         else if(field.required && !id) throw new Error(field.label+' निवडा.');
       } else if(field.type==='number') row[field.key]=Number(input.value)||0;
-      else row[field.key]=input.value.trim();
+      else if(field.type==='date') { if(input.value) row[field.key]=input.value; else if(field.key==='event_date') row[field.key]=null; }\n      else row[field.key]=input.value.trim();
     }
     const result=id?await supabaseClient.from(config.table).update(row).eq('id',id):await supabaseClient.from(config.table).insert(row);
     if(result.error) throw result.error;
