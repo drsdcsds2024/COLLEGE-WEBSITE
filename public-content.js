@@ -58,3 +58,27 @@ async function renderGallery() {
   });
 }
 document.addEventListener('DOMContentLoaded',()=>{renderNotices();renderEvents();renderFaculty();renderGallery();});
+
+async function renderInstitutionalSections() {
+  const targets=[...document.querySelectorAll('[data-institutional-section]')];
+  if(!targets.length) return;
+  const {data,error}=await publicDb.from('institutional_content').select('*').eq('is_active',true).order('display_order').order('created_at',{ascending:false});
+  targets.forEach(target=>{
+    target.replaceChildren();
+    if(error){addTextElement(target,'p','Information is temporarily unavailable.');return;}
+    const section=target.dataset.institutionalSection;
+    const rows=(data||[]).filter(item=>item.section_key===section);
+    if(!rows.length){addTextElement(target,'p','No additional information has been published yet.');return;}
+    rows.forEach(item=>{
+      const card=document.createElement('article');card.className='live-content-card';
+      addTextElement(card,'h3',item.title);
+      if(item.academic_year)addTextElement(card,'small','Academic Year: '+item.academic_year);
+      if(item.content)addTextElement(card,'p',item.content);
+      if(item.link_url){const a=document.createElement('a');a.href=item.link_url;a.textContent='Open link';a.target='_blank';a.rel='noopener noreferrer';card.appendChild(a);}
+      if(item.attachment_url){const a=document.createElement('a');a.href=item.attachment_url;a.textContent='View / Download attachment';a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.marginTop='8px';card.appendChild(a);}
+      target.appendChild(card);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded',renderInstitutionalSections);
