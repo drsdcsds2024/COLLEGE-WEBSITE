@@ -75,7 +75,18 @@ async function renderInstitutionalSections() {
       if(item.academic_year)addTextElement(card,'small','Academic Year: '+item.academic_year);
       if(item.content)addTextElement(card,'p',item.content);
       if(item.link_url){const a=document.createElement('a');a.href=item.link_url;a.textContent='Open link';a.target='_blank';a.rel='noopener noreferrer';card.appendChild(a);}
-      if(item.attachment_url){\n        let attachments=[];\n        try { const parsed=JSON.parse(item.attachment_url); attachments=Array.isArray(parsed)?parsed:[item.attachment_url]; } catch { attachments=[item.attachment_url]; }\n        attachments.forEach((url,index)=>{\n          if(/\\.(jpg|jpeg|png|gif|webp)(\\?|$)/i.test(url)){const img=document.createElement('img');img.src=url;img.alt=item.title+' photo '+(index+1);img.loading='lazy';img.style.width='min(100%,320px)';img.style.height='auto';img.style.objectFit='cover';img.style.margin='8px 8px 0 0';img.style.borderRadius='8px';card.appendChild(img);}\n          else {const a=document.createElement('a');a.href=url;a.textContent='View / Download attachment '+(attachments.length>1?index+1:'');a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.marginTop='8px';card.appendChild(a);}\n        });\n      }
+      if(item.attachment_url){
+        let attachments=[];
+        try { const parsed=JSON.parse(item.attachment_url); attachments=Array.isArray(parsed)?parsed:[item.attachment_url]; } catch { attachments=[item.attachment_url]; }
+        attachments.forEach((url,index)=>{
+          if(/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(url)){
+            const img=document.createElement('img'); img.src=url; img.alt=item.title+' photo '+(index+1); img.loading='lazy';
+            img.style.width='min(100%,320px)'; img.style.height='auto'; img.style.objectFit='cover'; img.style.margin='8px 8px 0 0'; img.style.borderRadius='8px'; card.appendChild(img);
+          } else {
+            const a=document.createElement('a'); a.href=url; a.textContent='View / Download attachment '+(attachments.length>1?index+1:''); a.target='_blank'; a.rel='noopener noreferrer'; a.style.display='block'; a.style.marginTop='8px'; card.appendChild(a);
+          }
+        });
+      }
       target.appendChild(card);
     });
   });
