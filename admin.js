@@ -6,7 +6,8 @@ const loginPanel = $('loginPanel'), managerPanel = $('managerPanel');
 function message(id, text, good=false) { const el=$(id); el.textContent=text; el.style.color=good?'#167044':'#a12a2a'; }
 function clearForm() { $('committeeForm').reset(); $('recordId').value=''; $('displayOrder').value='0'; $('isActive').checked=true; $('saveBtn').textContent='Save Member'; }
 async function verifyAdmin(user) {
-  const {data,error} = await supabaseClient.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+  // The existing admin_users table stores the Supabase Auth user ID in its uuid column.
+  const {data,error} = await supabaseClient.from('admin_users').select('uuid').eq('uuid',user.id).maybeSingle();
   if(error || !data) { await supabaseClient.auth.signOut(); throw new Error('या Email ला Admin Permission नाही.'); }
 }
 async function showManager(user) {
