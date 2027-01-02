@@ -89,17 +89,31 @@ const contentTypes = {
   gallery: {table:'gallery',title:'Gallery',fields:[
     {key:'title',label:'Photo Title'},{key:'description',label:'Description'},
     {key:'image_url',label:'Photo',type:'file',accept:'image/*',required:true},{key:'display_order',label:'Display Order',type:'number'}
-  ],columns:[['title','Title'],['display_order','Display Order']]}
+  ],columns:[['title','Title'],['display_order','Display Order']]},
+  institutional: {table:'institutional_content',title:'Institutional Information',fields:[
+    {key:'section_key',label:'Information Section',type:'select',required:true,options:[
+      ['courses','Courses / Programmes'],['admissions','Admissions / Eligibility / Fees'],['research','Research / Projects / Publications'],
+      ['faculty','Faculty / Subject-wise Teachers'],['facilities','Student Facilities'],['scholarships','Scholarships'],
+      ['rti','Right to Information (RTI)'],['ebooks','Syllabus E-Books / Downloads'],['government-links','Government / University Links'],
+      ['careers','Career / Internship / Campus Placement'],['vision-mission','Vision / Mission'],['achievements','Achievements']
+    ]},
+    {key:'title',label:'Title / Item Name',required:true},{key:'content',label:'Details / Description',type:'textarea'},
+    {key:'academic_year',label:'Academic Year (if applicable)'},{key:'link_url',label:'Website Link (optional)'},
+    {key:'attachment_url',label:'PDF / Document / Image (optional)',type:'file',accept:'.pdf,.doc,.docx,.jpg,.jpeg,.png'},
+    {key:'display_order',label:'Display Order',type:'number'}
+  ],columns:[['section_key','Section'],['title','Title'],['academic_year','Academic Year']]}
 };
 let activeContentType='events';
 function makeField(field) {
   const wrap=document.createElement('label'); wrap.textContent=field.label;
-  const input=document.createElement(field.type==='textarea'?'textarea':'input');
+  const input=document.createElement(field.type==='textarea'?'textarea':field.type==='select'?'select':'input');
   input.id='field_'+field.key; input.dataset.key=field.key;
-  input.type=field.type==='date'?'date':field.type==='number'?'number':field.type==='file'?'file':'text';
+  if(field.type==='select') {
+    (field.options||[]).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;input.appendChild(option);});
+  } else input.type=field.type==='date'?'date':field.type==='number'?'number':field.type==='file'?'file':'text';
   if(field.accept) input.accept=field.accept;
   if(field.required) input.required=true;
-  if(field.type==='textarea') { input.rows=3; input.style.width='100%'; input.style.padding='10px'; }
+  if(field.type==='textarea') { input.rows=4; input.style.width='100%'; input.style.padding='10px'; }
   wrap.appendChild(input); return wrap;
 }
 async function openContentSection(type) {
